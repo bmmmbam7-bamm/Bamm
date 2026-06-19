@@ -1,0 +1,82 @@
+
+{
+  "entities": {
+    "IntelligenceArtifact": {
+      "title": "Intelligence Artifact",
+      "description": "A serialized reconnaissance discovery.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string", "enum": ["TOKEN", "METADATA", "CREDENTIAL", "S3_BUCKET", "DORK_RESULT", "HOST_CLONE", "DEVICE_MESH"] },
+        "payload": { "type": "string" },
+        "entropyLevel": { "type": "number" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "originNode": { "type": "string" }
+      },
+      "required": ["id", "type", "payload"]
+    },
+    "QuantumSession": {
+      "title": "Quantum Session",
+      "description": "A stateful QVM IDE session.",
+      "type": "object",
+      "properties": {
+        "sessionId": { "type": "string" },
+        "codeBuffer": { "type": "string" },
+        "terminalHistory": { "type": "array", "items": { "type": "string" } },
+        "coherenceLevel": { "type": "number" },
+        "immunityStatus": { "type": "string" }
+      },
+      "required": ["sessionId", "codeBuffer"]
+    },
+    "MissionTask": {
+      "title": "Mission Task",
+      "description": "An autonomous task extracted by the Task Orchestra.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "priority": { "type": "string", "enum": ["Low", "Medium", "High", "Critical"] },
+        "category": { "type": "string" },
+        "status": { "type": "string", "enum": ["To Do", "In Progress", "Done"] },
+        "extractedFrom": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "priority", "status"]
+    },
+    "RegistryAsset": {
+      "title": "Registry Asset",
+      "description": "A base entity for hardware or software products.",
+      "type": "object",
+      "properties": {
+        "assetId": { "type": "string" },
+        "name": { "type": "string" },
+        "type": { "type": "string", "enum": ["QUANTUM_HARDWARE", "VIRTUAL_ALGORITHM"] },
+        "author": { "type": "string", "description": "Manufacturer (Hardware) or Developer (Algorithm)" },
+        "version": { "type": "string", "description": "Release Version (Algorithm only)" },
+        "coherence": { "type": "number" }
+      },
+      "required": ["assetId", "name", "type"]
+    }
+  },
+  "auth": {
+    "providers": ["google.com"]
+  },
+  "firestore": {
+    "/artifacts/{artifactId}": {
+      "schema": "#/entities/IntelligenceArtifact",
+      "description": "Siphoned intelligence repository."
+    },
+    "/sessions/{sessionId}": {
+      "schema": "#/entities/QuantumSession",
+      "description": "Active QVM IDE state persistence."
+    },
+    "/tasks/{taskId}": {
+      "schema": "#/entities/MissionTask",
+      "description": "Autonomous mission tasks tracked by the orchestra."
+    },
+    "/registry/{assetId}": {
+      "schema": "#/entities/RegistryAsset",
+      "description": "Hardened asset registry."
+    }
+  }
+}

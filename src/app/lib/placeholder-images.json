@@ -1,0 +1,23 @@
+
+{
+  "placeholderImages": [
+    {
+      "id": "qvm-terminal-bg",
+      "description": "High-fidelity terminal data stream with green and purple highlights",
+      "imageUrl": "https://picsum.photos/seed/cipher-terminal/1200/800",
+      "imageHint": "terminal code"
+    },
+    {
+      "id": "quantum-chip-topdown",
+      "description": "Top-down view of a golden quantum processor with cyan illumination",
+      "imageUrl": "https://picsum.photos/seed/quantum-cpu/800/800",
+      "imageHint": "quantum processor"
+    },
+    {
+      "id": "tactical-map-recon",
+      "description": "Tactical grid map with node connections and signal pulses",
+      "imageUrl": "https://picsum.photos/seed/tactical-recon/1200/600",
+      "imageHint": "tactical map"
+    }
+  ]
+}
